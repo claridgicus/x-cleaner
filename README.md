@@ -14,3 +14,6 @@ A Chrome extension that hides posts on X from accounts based in countries you ch
 
 ## Tests
 `bun test`
+
+## License
+Public domain under [the Unlicense](LICENSE): take it, change it, use it for anything. No warranty.
