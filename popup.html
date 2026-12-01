@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { width: 300px; margin: 0; padding: 14px; font: 13px/1.4 system-ui, sans-serif; color: #0f1419; }
+  h1 { font-size: 15px; margin: 0 0 10px; }
+  label { display: block; margin: 10px 0 4px; font-weight: 600; }
+  label.inline { display: flex; align-items: center; gap: 6px; font-weight: 600; margin-top: 0; }
+  textarea, input[type=text], select { width: 100%; box-sizing: border-box; font: inherit; padding: 6px; border: 1px solid #cfd9de; border-radius: 6px; }
+  textarea { height: 70px; resize: vertical; }
+  .hint { color: #536471; font-size: 12px; margin-top: 3px; }
+  .row { display: flex; gap: 8px; margin-top: 12px; }
+  button { font: inherit; padding: 6px 12px; border-radius: 999px; border: 1px solid #cfd9de; background: #fff; cursor: pointer; }
+  button.primary { background: #0f1419; color: #fff; border-color: #0f1419; }
+  details { margin-top: 12px; }
+  #status { color: #00ba7c; font-size: 12px; min-height: 16px; margin-top: 6px; }
+</style>
+</head>
+<body>
+  <h1>X Cleaner</h1>
+  <label class="inline"><input type="checkbox" id="enabled"> Filtering on</label>
+
+  <label for="countries">Hide posts from accounts based in</label>
+  <textarea id="countries" placeholder="India, Pakistan"></textarea>
+  <div class="hint">Comma or line separated. Use the name X shows under "Account based in".</div>
+
+  <label for="mode">Hidden posts</label>
+  <select id="mode">
+    <option value="collapse">Collapse to a one-line notice</option>
+    <option value="remove">Remove completely</option>
+  </select>
+
+  <div class="row">
+    <button class="primary" id="save">Save</button>
+    <button id="clear">Clear cache</button>
+  </div>
+  <div id="status"></div>
+
+  <details>
+    <summary>Advanced</summary>
+    <label for="qid">AboutAccountQuery id override</label>
+    <input type="text" id="qid" placeholder="auto">
+    <div class="hint" id="cacheInfo"></div>
+  </details>
+
+  <script src="popup.js"></script>
+</body>
+</html>
